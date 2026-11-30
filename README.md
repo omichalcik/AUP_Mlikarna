@@ -90,7 +90,8 @@ Hodnocení projektu (22 b, min. 11 b) je uvedené u jednotlivých částí.
 
 ### Vlastní inovace (2 b)
 
-- [ ] Např. blokace: netopit / nemíchat při prázdné nádrži, neplnit a nevypouštět zároveň, reakce fází na `GlobalError`
+- [x] Blokace ohřevu bez míchání (zadání kap. 4.1: nad 40 °C nutné homogenizovat; v PLC mez 30 °C = 10 °C rezerva) – `Heater`: vstup `iMixerRunning` (v `FB_Tank` připojeno `TankData.Mixer.State.Run`), konstanta `MIX_REQUIRED_TEMP`, region `Interlock`, `THeaterState.Interlock` + kontrolka na `Zarizeni`; platí v Aut i Man. Otestováno 2026-11-30
+- [ ] (další nápady) netopit / nemíchat při prázdné nádrži, neplnit a nevypouštět zároveň, reakce fází na `GlobalError`
 
 ### Dokumentace a odevzdání
 

@@ -12,6 +12,7 @@ STRUCT
 	GenErr : BOOL; //signalisation: error occured
 
 	HeatingPower : REAL;
+	Interlock : BOOL;   // heating blocked: water temp > MIX_REQUIRED_TEMP (30 °C) and mixer is not running (assignment, ch. 4.1: 40 °C)
 	
 
 END_STRUCT

@@ -4,6 +4,7 @@
     <Declaration><![CDATA[FUNCTION_BLOCK Heater
 VAR_INPUT
 	iWaterTemp : REAL;
+	iMixerRunning : BOOL;       // feedback from mixer - tank content is being homogenized
 END_VAR
 VAR_OUTPUT
 	oHeaterEnable : BOOL;
@@ -15,6 +16,9 @@ END_VAR
 VAR
 	pidParameters : ST_CTRL_PID_PARAMS;
 	pidMode : E_CTRL_MODE;      // ACTIVE when heater is enabled, RESET otherwise
+END_VAR
+VAR CONSTANT
+	MIX_REQUIRED_TEMP : REAL := 30.0;   // above this temperature mixing is required (assignment, ch. 4.1 says 40 but 30 is leaving a reserve to not destroy the milk) 
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -104,6 +108,16 @@ ioHeatStruct.State.HeatingOut := ioHeatStruct.PID.fOut;
 		ioHeatStruct.State.GenErr := FALSE;
 	END_IF
 	ioHeatStruct.State.Err := ioHeatStruct.State.GenErr;
+{endregion}
+
+{region "Interlock"}
+	// above 40 °C the tank content must be homogenized (assignment, ch. 4.1) - limit set to MIX_REQUIRED_TEMP = 30 °C (10 °C reserve)
+	// -> heating is allowed above MIX_REQUIRED_TEMP only while the mixer is really running
+	// works in both Aut and Man mode; it is not an error, heating continues when the mixer runs again
+	ioHeatStruct.State.Interlock := (iWaterTemp > MIX_REQUIRED_TEMP) AND NOT iMixerRunning;
+	IF ioHeatStruct.State.Interlock THEN
+		ioHeatStruct.State.EnableOut := FALSE;
+	END_IF;
 {endregion}
 	 
  IF NOT ioHeatStruct.State.EnableOut THEN
