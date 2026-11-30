@@ -6,6 +6,11 @@
         <o xml:space="preserve" t="GlobalTextListObject">
           <l n="TextList" t="ArrayList" cet="TextListRow">
             <o>
+              <v n="TextID">"782"</v>
+              <v n="TextDefault">"&gt; 90 °C"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"227"</v>
               <v n="TextDefault">"Interlocking"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -43,6 +48,11 @@
             <o>
               <v n="TextID">"1007"</v>
               <v n="TextDefault">"GlobalError"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"34"</v>
+              <v n="TextDefault">"Přehřátí &gt; 90 °C"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
