@@ -60,9 +60,9 @@ Hodnocení projektu (22 b, min. 11 b) je uvedené u jednotlivých částí.
 
 - [x] `Filling` / `Draining` vypínaly moc brzo – offsety v podmínce Done zmenšeny z `- 0.31` / `+ 0.17` na `± 0.05` m (2026-11-25)
 
-- [ ] `Valve_2DO`: `State.Err := iError` – teď se chyba jen nastaví a nikdy nevynuluje *(David)*
+- [x] `Valve_2DO`: `State.Err := iError` – teď se chyba jen nastaví a nikdy nevynuluje *(David)*
 
-- [ ] `Valve_2DO`: samostatný `Time2Close` pro `CloseFailTimer` (přidat do `TValve`) *(David)*
+- [x] `Valve_2DO`: samostatný `Time2Close` pro `CloseFailTimer` (přidat do `TValve`) *(David)*
 
 - [x] `Heater`: vypínací mez přehřátí pod 95 °C (95 °C = zničení technologie), např. vypnout 90 °C / znovu povolit pod 85 °C
 
@@ -95,14 +95,14 @@ Hodnocení projektu (22 b, min. 11 b) je uvedené u jednotlivých částí.
 
 ### Dokumentace a odevzdání
 
-- [ ] Popis PLC programu – jednotlivé bloky + celková logika
-- [ ] Popis postupu návrhu regulátoru
-- [ ] Manuál k vizualizaci pro operátora
+- [x] Popis PLC programu – jednotlivé bloky + celková logika
+- [x] Popis postupu návrhu regulátoru
+- [x] Manuál k vizualizaci pro operátora
 - [ ] Zip s kompletním programem
 - [ ] Prezentace výsledků (13. cvičení)
 
 ### Úklid
 
 - [ ] Smazat nepoužívané `Engineering/` (`Engine`, `MixingPhase`, `Tank`, `TankLD` – nejsou v projektu) a `Test.TcPOU`
-- [ ] Sjednotit verzi TwinCATu (Ondra 3.1.4026, projekt byl v 4024) – TwinCAT 4026 přepisuje `MPCAUP_Tanky.tsproj`, `PLC_Tank.plcproj` a verzi v hlavičce každého uloženého souboru (`ProductVersion`)
+- [x] Sjednotit verzi TwinCATu (Ondra 3.1.4026, projekt byl v 4024) – TwinCAT 4026 přepisuje `MPCAUP_Tanky.tsproj`, `PLC_Tank.plcproj` a verzi v hlavičce každého uloženého souboru (`ProductVersion`)
 - [ ] (volitelně) offsety v Done `Filling` / `Draining` jako pojmenované konstanty / parametry
