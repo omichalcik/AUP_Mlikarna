@@ -16,7 +16,7 @@ Autoři: Ondřej Michalčík, David Pazour
 
 | Část            | Bloky                                                                                              |
 | --------------- | -------------------------------------------------------------------------------------------------- |
-| Tasky           | `PlcTask` 100 ms: `MB_Connector`, `Main_Batch`; `PlcTask500ms`: `MAIN` (sekundový impulz `secImp`) |
+| Tasky           | `PlcTask` 100 ms: `MB_Connector`, `Main_Batch`, `Recipe`; `PlcTask500ms`: `MAIN` (sekundový impulz `secImp`) |
 | Tank            | `Main_Batch` (LD) → `FB_Tank` (LD) s datovým blokem `Global.Tank1 : TTank`                         |
 | Moduly zařízení | `Valve_2DO` (2×), `Engine_1DO` (mixér), `Heater` (PID z Tc2_ControllerToolbox)                     |
 | Fáze            | `Filling`, `Draining`, `Heating`, `Mixing`                                                         |
@@ -66,7 +66,7 @@ Hodnocení projektu (22 b, min. 11 b) je uvedené u jednotlivých částí.
 
 - [x] `Heater`: vypínací mez přehřátí pod 95 °C (95 °C = zničení technologie), např. vypnout 90 °C / znovu povolit pod 85 °C
 
-- ~~Batch – stavový automat procedury v PLC (kap. 10.4)~~ – nebude se dělat (volitelné)
+- [ ] Receptura v PLC (skripta 10.4) – program `Recipe` (v `PlcTask` za `Main_Batch`): napustit → míchat + ohřívat → vypustit (míchá se i během vypouštění, mixér se vypne po vyprázdnění); při `GlobalError` nebo `Recipe.Stop` zastaví všechny fáze a vrátí se do stavu 0; tlačítka Start/Stop dávky na obrazovce `Faze`. Kód zapsán 2026-12-01 – zbývá otestovat
 
 ### Vizualizace (2 b)
 

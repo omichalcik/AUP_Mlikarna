@@ -386,6 +386,16 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"1074"</v>
+              <v n="TextDefault">"Start dávky"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"1075"</v>
+              <v n="TextDefault">"Stop dávky"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"994"</v>
               <v n="TextDefault">"%.1f"</v>
               <l n="LanguageTexts" t="ArrayList" />

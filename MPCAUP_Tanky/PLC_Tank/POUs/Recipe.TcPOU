@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.21">
+  <POU Name="Recipe" Id="{71acba4f-7a2e-43e9-bd1c-5cfe9ad5fe93}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM Recipe
+VAR
+    State : INT;        // step of the sequence: fill -> mix + heat -> drain (skripta 10.4)
+    Start : BOOL;       // start command (button in visualization)
+    Stop : BOOL;        // stop command - stops all phases, sequence returns to 0
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[CASE State OF
+    0:  IF Start THEN
+            State := 1;
+        END_IF
+
+    1:  // devices to Aut - otherwise phases can't control them
+        Global.Tank1.ValveFilling.Cmd.AutCtrl := TRUE;
+        Global.Tank1.ValveDraining.Cmd.AutCtrl := TRUE;
+        Global.Tank1.Mixer.Cmd.AutCtrl := TRUE;
+        Global.Tank1.Heater.Cmd.AutCtrl := TRUE;
+
+        Global.Tank1.Filling.Cmd.ManCtrl := TRUE;
+        Global.Tank1.Filling.Cmd.StartMan := TRUE;
+        State := 2;
+
+    2:  IF Global.Tank1.Filling.State.Done THEN
+            State := 3;
+        END_IF
+
+    3:  Global.Tank1.Mixing.Cmd.ManCtrl := TRUE;
+        Global.Tank1.Mixing.Cmd.StartMan := TRUE;
+        Global.Tank1.Heating.Cmd.ManCtrl := TRUE;
+        Global.Tank1.Heating.Cmd.StartMan := TRUE;
+        State := 4;
+
+    4:  // mixer has to run during the whole heating (heater interlock) -> restart mixing if it ends first
+        IF Global.Tank1.Mixing.State.Done AND Global.Tank1.Mixing.State.Idle
+           AND NOT Global.Tank1.Heating.State.Done THEN
+            Global.Tank1.Mixing.Cmd.StartMan := TRUE;
+        END_IF
+
+        // continue when heating is done (mixing is not waited for)
+        IF Global.Tank1.Heating.State.Done THEN
+            State := 5;
+        END_IF
+
+    5:  Global.Tank1.Draining.Cmd.ManCtrl := TRUE;
+        Global.Tank1.Draining.Cmd.StartMan := TRUE;
+        State := 6;
+
+    6:  // keep mixing until the tank is drained (milk stays homogenized)
+        IF Global.Tank1.Mixing.State.Done AND Global.Tank1.Mixing.State.Idle THEN
+            Global.Tank1.Mixing.Cmd.StartMan := TRUE;
+        END_IF
+
+        // tank drained -> stop mixing, sequence finished
+        IF Global.Tank1.Draining.State.Done THEN
+            Global.Tank1.Mixing.Cmd.StopMan := TRUE;
+            State := 0;
+        END_IF
+END_CASE
+
+// GlobalError or Stop command -> stop all phases and return to state 0
+// (even if the milk might spoil - safety of the technology comes first!!!)
+IF (Global.Tank1.GlobalError OR Stop) AND State <> 0 THEN
+    Global.Tank1.Filling.Cmd.StopMan := TRUE;
+    Global.Tank1.Draining.Cmd.StopMan := TRUE;
+    Global.Tank1.Mixing.Cmd.StopMan := TRUE;
+    Global.Tank1.Heating.Cmd.StopMan := TRUE;
+    // in case a phase was switched to Aut by operator
+    Global.Tank1.Filling.Cmd.StopAut := TRUE;
+    Global.Tank1.Draining.Cmd.StopAut := TRUE;
+    Global.Tank1.Mixing.Cmd.StopAut := TRUE;
+    Global.Tank1.Heating.Cmd.StopAut := TRUE;
+    State := 0;
+END_IF
+
+Start := FALSE;     // commands are processed only once
+Stop := FALSE;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>
